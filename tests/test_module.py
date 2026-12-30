@@ -4,6 +4,7 @@
 
 from decimal import Decimal
 
+from trytond.modules.account_es.tests.tools import AccountEsTestMixin
 from trytond.modules.account_payment_sepa.tests.test_module import (
     setup_accounts, setup_environment, setup_mandate)
 from trytond.modules.company.tests import CompanyTestMixin, set_company
@@ -12,7 +13,8 @@ from trytond.tests.test_tryton import ModuleTestCase, with_transaction
 from trytond.transaction import Transaction, check_access
 
 
-class AccountPaymentSepaEsTestCase(CompanyTestMixin, ModuleTestCase):
+class AccountPaymentSepaEsTestCase(
+        AccountEsTestMixin, CompanyTestMixin, ModuleTestCase):
     'Test AccountPaymentSepaEs module'
     module = 'account_payment_sepa_es'
 
